@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISDA Recruitment Ad</title>
+<style>
+  body, html {
+    margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#ffe0b2,#b2dfdb);
+    overflow-x: hidden;
+  }
+  .ad-container {
+    position: relative; width: 100%; min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 20px;
+  }
+  h1 {
+    font-size: 3rem; color: #d84315;
+    text-shadow: 2px 2px #fff;
+    animation: bounce 2s infinite;
+  }
+  p {
+    font-size: 1.5rem; color: #212121; max-width: 700px;
+    margin: 20px 0;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .roles-container {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 15px; margin: 25px 0;
+  }
+  .role-badge {
+    color: white; padding: 12px 22px; border-radius: 25px;
+    font-weight: bold; cursor: pointer; text-decoration: none;
+    display: inline-block; font-size: 1rem;
+    transition: transform 0.3s, filter 0.3s;
+  }
+  .role-badge:hover { transform: scale(1.2); filter: brightness(1.2); }
+  .btn {
+    display: inline-block; background: #ff6f00; color: white;
+    padding: 16px 32px; border-radius: 12px; text-decoration: none;
+    font-weight: bold; font-size: 18px; margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+  }
+  .btn:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+<div class="ad-container">
+  <h1>Join ISDA!</h1>
+  <p>Indian Software Development Association (ISDA) is a student volunteer network organizing coding workshops, hackathons, and software projects. Learn, lead, and grow with us!</p>
+
+  <div class="roles-container" id="rolesContainer"></div>
+
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSe7XJv_-YCnv-Zs0hYqI0c4PQ1tz7t1nX-NYH1qDSxWyjcMKw/viewform" class="btn" target="_blank">Apply Now</a>
+
+  <!-- Royalty-free Tamil-inspired BGM -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+</div>
+
+<script>
+  // Roles and colors
+  const roles = ['Project Planning','Administration','Designing','Advising','Junior Developer','Junior AI Dev','Developer','Advertisement','Team / Coordinator'];
+  const colors = ['#ff5722','#4caf50','#2196f3','#9c27b0','#ff9800','#03a9f4','#e91e63','#00bcd4','#cddc39'];
+  const formURL = 'https://docs.google.com/forms/d/e/1FAIpQLSe7XJv_-YCnv-Zs0hYqI0c4PQ1tz7t1nX-NYH1qDSxWyjcMKw/viewform';
+  const container = document.getElementById('rolesContainer');
+
+  // Add role badges
+  roles.forEach((role,index)=>{
+    const badge = document.createElement('a');
+    badge.className = 'role-badge';
+    badge.textContent = role;
+    badge.href = formURL;
+    badge.target = '_blank';
+    badge.style.backgroundColor = colors[index % colors.length];
+    badge.addEventListener('click',()=>playClickSound());
+    container.appendChild(badge);
+  });
+
+  // Click sound
+  const clickAudio = new Audio('https://www.soundjay.com/button/beep-07.wav');
+  function playClickSound() { clickAudio.play(); }
+</script>
+</body>
+</html>
